@@ -5,7 +5,7 @@
 - Distinctive dark navy and blue art direction with restrained motion and clear typography.
 - Home page includes a live, interactive Three.js network visualization.
 - Navigation, project detail pages, an interactive command terminal, email and social links, and responsive mobile menu.
-- Pages for projects, education and background, skills, and contact.
+- Pages for projects, education and background, skills, certificates, and contact.
 - Support reduced-motion preferences and provide accessible labels for icon-only controls.
 - Provide canonical page metadata, Open Graph previews, robots.txt, an XML sitemap, and Netlify SPA route handling.
 

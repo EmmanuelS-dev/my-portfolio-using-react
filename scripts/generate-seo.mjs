@@ -14,11 +14,15 @@ const routes = [
   { path: '/work', frequency: 'monthly', priority: '0.9', title: 'Projects | Emmanuel Sundar Raj', description: 'Student and personal projects by Emmanuel Sundar Raj in web development, programming, propositional logic, and computer architecture.' },
   { path: '/about', frequency: 'monthly', priority: '0.8', title: 'About | Emmanuel Sundar Raj', description: 'About Emmanuel Sundar Raj, an Integrated MCA student at Rajagiri College of Social Sciences.' },
   { path: '/contact', frequency: 'yearly', priority: '0.6', title: 'Contact | Emmanuel Sundar Raj', description: 'Contact Emmanuel Sundar Raj about internship opportunities, project collaboration, and professional networking.' },
-  { path: '/work/8-bit-mini-cpu-simulator', frequency: 'monthly', priority: '0.8', title: '8-Bit Mini CPU Simulator | Emmanuel Sundar Raj', description: 'A web-based teaching simulator that demonstrates the operation of a small 8-bit CPU step by step.' },
-  { path: '/work/civic-issue-reporting', frequency: 'monthly', priority: '0.8', title: 'Civic Issue Reporting Project | Emmanuel Sundar Raj', description: 'A team project concept for more structured civic issue reporting and resolution.' },
-  { path: '/work/industrial-approval-platform', frequency: 'monthly', priority: '0.8', title: 'Industrial Approval & Compliance Platform | Emmanuel Sundar Raj', description: 'A prototype concept for navigating industrial approval and compliance workflows.' },
-  { path: '/work/truth-table-generator', frequency: 'monthly', priority: '0.8', title: 'Propositional Logic Truth Table Generator | Emmanuel Sundar Raj', description: 'A truth-table generator for evaluating propositional logic expressions.' },
-  { path: '/work/oyster-alumni-portal', frequency: 'monthly', priority: '0.8', title: 'Rajagiri OYSTER Alumni Portal | Emmanuel Sundar Raj', description: 'A web application project for the Rajagiri OYSTER alumni portal.' },
+  { path: '/certificates', frequency: 'monthly', priority: '0.7', title: 'Certificates | Emmanuel Sundar Raj', description: 'Certificates, medals, and recognition earned by Emmanuel Sundar Raj.' },
+  { path: '/work/radiant-devil-sovereign', frequency: 'monthly', priority: '0.8', title: 'Radiant Devil Sovereign | Emmanuel Sundar Raj', description: 'A personal full-stack website with a content management system.' },
+  { path: '/work/civic-issue-reporting', frequency: 'monthly', priority: '0.8', title: 'Civic Issue Reporting Project | Emmanuel Sundar Raj', description: 'Smart India Hackathon SIH25031 civic issue reporting project led by Team Hexa Cipher.' },
+  { path: '/work/industrial-approval-platform', frequency: 'monthly', priority: '0.8', title: 'Industrial Approval & Compliance Platform | Emmanuel Sundar Raj', description: 'Smart India Hackathon 2026 project SIH26130 by Team Hexa Cipher.' },
+  { path: '/work/truth-table-generator', frequency: 'monthly', priority: '0.8', title: 'Truth Table Generator | Emmanuel Sundar Raj', description: 'A discrete mathematics truth table website with C logic integrated through WebAssembly.' },
+  { path: '/work/8-bit-mini-cpu-simulator', frequency: 'monthly', priority: '0.8', title: '8-Bit Mini CPU Simulator | Emmanuel Sundar Raj', description: 'An educational computer architecture simulator for an 8-bit CPU.' },
+  { path: '/work/pokedex', frequency: 'monthly', priority: '0.7', title: 'PokeDex | Emmanuel Sundar Raj', description: 'A personal Pokédex project listing Pokémon from Kanto through Paldea.' },
+  { path: '/work/my-portfolio', frequency: 'monthly', priority: '0.6', title: 'My Portfolio | Emmanuel Sundar Raj', description: 'The portfolio website of Emmanuel Sundar Raj.' },
+  { path: '/work/rlabz', frequency: 'monthly', priority: '0.8', title: 'RLabZ | Emmanuel Sundar Raj', description: 'An in-progress full-stack CMS project for the Rajagiri OYSTER alumni portal.' },
 ];
 
 const escapeXml = value => value

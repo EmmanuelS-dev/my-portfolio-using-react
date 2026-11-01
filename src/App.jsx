@@ -6,12 +6,16 @@ import ElectricLogo from './components/ElectricLogo/ElectricLogo.jsx';
 import CircularCarousel from './components/CircularCarousel/CircularCarousel.jsx';
 
 const projects = [
-  { n: '01', slug: '8-bit-mini-cpu-simulator', title: '8-Bit Mini CPU Simulator', kind: 'EDUCATIONAL SOFTWARE', desc: 'A web-based teaching simulator that demonstrates the operation of a small 8-bit CPU step by step.', detail: 'An interactive teaching simulator for exploring how an 8-bit CPU operates.' },
-  { n: '02', slug: 'civic-issue-reporting', title: 'Crowdsourced Civic Issue Reporting and Resolution System', kind: 'HACKATHON CONCEPT · SIH25031', desc: 'A team project concept for making civic issue reporting and resolution more structured.', detail: 'A crowdsourced concept for reporting civic issues and following their resolution.' },
-  { n: '03', slug: 'industrial-approval-platform', title: 'Intelligent Industrial Approval & Compliance Platform', kind: 'HACKATHON CONCEPT · SIH26130', desc: 'A prototype concept for navigating industrial approval and compliance workflows.', detail: 'An AI-assisted concept exploring industrial approval dependencies and compliance workflows.' },
-  { n: '04', slug: 'truth-table-generator', title: 'Propositional Logic Truth Table Generator', kind: 'EDUCATIONAL SOFTWARE', desc: 'A truth-table generator for evaluating propositional logic expressions.', detail: 'The project information describes a C and WebAssembly implementation. It explores expression evaluation and presenting logic results in a form that is easier to inspect.' },
-  { n: '05', slug: 'oyster-alumni-portal', title: 'Rajagiri OYSTER Alumni Portal', kind: 'WEB APPLICATION', desc: 'A web application project for the Rajagiri OYSTER alumni portal.', detail: 'A web application project listed in the portfolio.' },
+  { n: '01', slug: 'radiant-devil-sovereign', title: 'Radiant Devil Sovereign Website', kind: 'PERSONAL PROJECT · FULL-STACK CMS', desc: 'A personal website built around a full-stack content management system, giving its owner a complete place to publish and manage content.', detail: 'Radiant Devil Sovereign is a personal full-stack web application with a fully functional content management system.', role: 'Personal project', home: true },
+  { n: '02', slug: 'civic-issue-reporting', title: 'Crowdsourced Civic Issue Reporting and Resolution System', kind: 'SMART INDIA HACKATHON · SIH25031', desc: 'A civic reporting concept developed for the college internal hackathon: help residents raise local issues and follow them through resolution.', detail: 'I led Team Hexa Cipher during the college internal hackathon. The team was selected to advance to the main Smart India Hackathon.', role: 'Team leader · Hexa Cipher' },
+  { n: '03', slug: 'industrial-approval-platform', title: 'Intelligent Industrial Approval & Compliance Platform', kind: 'SMART INDIA HACKATHON 2026 · SIH26130', desc: 'A platform concept for making industrial approval and compliance workflows easier to understand and navigate.', detail: 'Built as a Smart India Hackathon 2026 project under problem statement SIH26130.', role: 'Team leader · Hexa Cipher' },
+  { n: '04', slug: 'truth-table-generator', title: 'Truth Table Generator', kind: 'DISCRETE MATHEMATICS ASSIGNMENT', desc: 'A browser-based truth table tool that pairs a web interface with a logic engine written in C and compiled to WebAssembly.', detail: 'I created the frontend website. The core logic is written in C and integrated into the page through a WebAssembly engine.', role: 'Frontend and WebAssembly integration', demoUrl: 'https://truth-table-generator-111.netlify.app/' },
+  { n: '05', slug: '8-bit-mini-cpu-simulator', title: '8-Bit Mini CPU Simulator', kind: 'COMPUTER ARCHITECTURE ASSIGNMENT', desc: 'Explore a small 8-bit processor through an interactive, step-by-step simulation built for learning computer architecture.', detail: 'An educational computer architecture simulator. Open the live site to explore the CPU model and its operation.', image: '/projects/minicpu.webp', imageAlt: 'Screenshot of the 8-Bit Mini CPU Simulator', role: 'Educational simulation project', demoUrl: 'https://emmanuels-dev.github.io/8-Bit-Mini-CPU/', home: true },
+  { n: '06', slug: 'pokedex', title: 'PokeDex', kind: 'PERSONAL PROJECT', desc: 'A browsable Pokédex listing Pokémon from Kanto through Paldea.', detail: 'A personal project for exploring Pokémon information across the Kanto to Paldea regions.', role: 'Personal project' },
+  { n: '07', slug: 'my-portfolio', title: 'My Portfolio', kind: 'PERSONAL PROJECT', desc: 'This portfolio: a home for my background, project work, and current learning.', detail: 'The portfolio site you are viewing.', role: 'Personal project', demoUrl: 'https://emmanuels-dev.netlify.app/' },
+  { n: '08', slug: 'rlabz', title: 'RLabZ', kind: 'FULL-STACK CMS · IN PROGRESS', desc: 'A full-stack content management system for the Rajagiri OYSTER alumni portal, currently in development.', detail: 'RLabZ is an ongoing full-stack CMS project for the Rajagiri OYSTER alumni portal.', role: 'Project in progress', home: true },
 ];
+const homeProjects = projects.filter(project => project.home);
 
 const skillItems = [
   { src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=85&auto=format&fit=crop', alt: 'Blue server racks in a data center', title: 'Databases', subtitle: 'PostgreSQL · SQL' },
@@ -24,7 +28,7 @@ const skillItems = [
   { src: 'https://images.unsplash.com/photo-1516321310764-8d8b6d7a2ed4?w=900&q=85&auto=format&fit=crop', alt: 'Hands typing on a keyboard', title: 'Computer architecture', subtitle: 'Learning with Logisim' },
 ];
 
-const skills = ['HTML · CSS · JavaScript', 'Python · C', 'React · TypeScript', 'SQL · PostgreSQL', 'Django · Django REST Framework', 'FastAPI · REST APIs', 'Git · GitHub · Vite', 'Computer architecture · Logisim'];
+const skills = ['HTML · CSS · JavaScript', 'Python · C', 'React · Vite · TypeScript', 'SQL · PostgreSQL', 'Django · Django REST Framework', 'FastAPI · REST APIs', 'Git · GitHub', 'Computer architecture · Logisim'];
 const ThreeNetwork = lazy(() => import('./components/ThreeNetwork.jsx'));
 
 function ScrollToTop() {
@@ -46,6 +50,7 @@ function RouteMetadata() {
           '/work': { title: 'Projects | Emmanuel Sundar Raj', description: 'Student and personal projects by Emmanuel Sundar Raj in web development, programming, propositional logic, and computer architecture.' },
           '/about': { title: 'About | Emmanuel Sundar Raj', description: 'About Emmanuel Sundar Raj, an Integrated MCA student at Rajagiri College of Social Sciences.' },
           '/contact': { title: 'Contact | Emmanuel Sundar Raj', description: 'Contact Emmanuel Sundar Raj about internship opportunities, project collaboration, and professional networking.' },
+          '/certificates': { title: 'Certificates | Emmanuel Sundar Raj', description: 'Certificates, medals, and recognition earned by Emmanuel Sundar Raj.' },
         })[pathname] || { title: 'Page not found | Emmanuel Sundar Raj', description: 'The requested page could not be found.' };
     document.title = page.title;
     const setMeta = (selector, attribute, value) => {
@@ -77,7 +82,7 @@ function Header({ openTerminal }) {
     <header className="nav wrap">
       <NavLink className="brand" to="/" onClick={closeMenu} aria-label="Emmanuel S home"><span className="brand-mark"><Shield size={19}/></span><span>Emmanuel<span className="brand-dim"> S</span></span></NavLink>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-        <NavLink to="/" onClick={closeMenu}>Home</NavLink><NavLink to="/work" onClick={closeMenu}>Work</NavLink><NavLink to="/about" onClick={closeMenu}>About</NavLink><NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
+        <NavLink to="/" onClick={closeMenu}>Home</NavLink><NavLink to="/about" onClick={closeMenu}>About</NavLink><NavLink to="/work" onClick={closeMenu}>Work</NavLink><NavLink to="/certificates" onClick={closeMenu}>Certificates</NavLink><NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
         <button className="nav-terminal" onClick={() => { openTerminal(); closeMenu(); }}><Terminal size={15}/> <span>Open terminal</span></button>
       </nav>
       <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>{menuOpen ? <X/> : <Menu/>}</button>
@@ -87,17 +92,17 @@ function Header({ openTerminal }) {
 
 function Footer() { return <footer className="footer wrap"><NavLink className="brand" to="/"><span className="brand-mark"><Shield size={16}/></span><span>Emmanuel<span className="brand-dim"> S</span></span></NavLink><span>INTEGRATED MCA · RAJAGIRI COLLEGE</span><span>© {new Date().getFullYear()} EMMANUEL SUNDAR RAJ</span><a href="#top" className="back-top">BACK TO TOP ↑</a></footer>; }
 
-function ProjectList({ limit }) {
-  const list = limit ? projects.slice(0, limit) : projects;
+function ProjectList({ limit, items = projects }) {
+  const list = limit ? items.slice(0, limit) : items;
   return <div className="project-list">{list.map(p => <article className="project-row" key={p.n}>
     <span className="project-num">{p.n}</span><div className="project-main"><span className="project-kind">{p.kind}</span><h3>{p.title}</h3><p>{p.desc}</p><p className="project-detail">{p.detail}</p></div>
-    <div className="project-art" aria-hidden="true"><div className="art-grid"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-core"><Shield size={19}/></div></div><NavLink className="project-open" to={`/work/${p.slug}`} aria-label={`Open ${p.title} details`}><ArrowUpRight size={19}/></NavLink>
+    <div className="project-art" aria-hidden="true">{p.image ? <img className="project-image" src={p.image} alt="" loading="lazy"/> : <><div className="art-grid"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-core"><Shield size={19}/></div></>}</div><NavLink className="project-open" to={`/work/${p.slug}`} aria-label={`Open ${p.title} details`}><ArrowUpRight size={19}/></NavLink>
   </article>)}</div>;
 }
 
 function HomePage() {
   const [focusIndex, setFocusIndex] = useState(0);
-  const focusItems = ['Web Development', 'Also Exploring Cybersecurity', 'Programming with Python & C', 'Exploring Computer Architecture'];
+  const focusItems = ['Full Stack Web Development', 'Cybersecurity', 'Programming with Python & C', 'Computer Architecture', 'Content Writing', 'Avid Novelist'];
   useEffect(() => { const timer = window.setInterval(() => setFocusIndex(index => (index + 1) % focusItems.length), 3200); return () => window.clearInterval(timer); }, []);
   return <>
     <main id="top">
@@ -109,10 +114,11 @@ function HomePage() {
           <div className="hero-actions"><NavLink className="button-primary" to="/work">Explore my work <ArrowDown size={16}/></NavLink><NavLink className="text-link" to="/contact">Get in touch <ArrowUpRight size={16}/></NavLink></div>
           <div className="hero-index"><span>IMCA · RAJAGIRI</span><div className="index-track"><i/></div><span>KERALA, INDIA</span></div>
         </div>
-        <div className="hero-visual"><div className="scene-glow"/><div className="scene-frame"><div className="hero-electric"><ElectricLogo color="#8ed8ff" glowColor="#167fe0" scale={0.58} strands={3} bend={0.35} crackle={0.75} arcs={0.65} speed={1.4} interactive cursorIntensity={0.45}/></div><Suspense fallback={<div className="network-orbit" aria-hidden="true"/>}><ThreeNetwork/></Suspense></div><div className="scene-label"><span>COMPUTER SYSTEMS</span><span>INTERACTIVE</span></div><div className="scene-coords">LEARNING THROUGH PROJECTS <span>·</span> KERALA, INDIA</div><div className={`globe-popup popup-position-${focusIndex}`} key={focusIndex}><span className="popup-node" aria-hidden="true"/><span className="popup-copy">{focusItems[focusIndex]}</span></div></div>
+        <div className="hero-visual"><div className="scene-glow"/><div className="scene-frame"><div className="hero-electric"><ElectricLogo color="#8ed8ff" glowColor="#167fe0" scale={0.58} strands={3} bend={0.35} crackle={0.75} arcs={0.65} speed={1.4} interactive cursorIntensity={0.45}/></div><Suspense fallback={<div className="network-orbit" aria-hidden="true"/>}><ThreeNetwork/></Suspense></div><div className="scene-label"><span>COMPUTER SYSTEMS</span><span>INTERACTIVE</span></div><div className="scene-coords">LEARNING THROUGH PROJECTS <span></span></div><div className={`globe-popup popup-position-${focusIndex}`} key={focusIndex}><span className="popup-node" aria-hidden="true"/><span className="popup-copy">{focusItems[focusIndex]}</span></div></div>
       </section>
       <div className="ticker"><div className="ticker-track">{['WEB DEVELOPMENT','·','PROGRAMMING','·','DATABASES','·','COMPUTER ARCHITECTURE','·','WEB DEVELOPMENT','·','PROGRAMMING','·','DATABASES','·','COMPUTER ARCHITECTURE','·'].map((t,i)=><span key={i}>{t}</span>)}</div></div>
-      <section className="section work-section wrap"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> PROJECTS</div><h2>Selected <span className="serif-italic">work.</span></h2></div><span className="section-note">ACADEMIC & INDEPENDENT<br/>PROJECTS</span></div><ProjectList limit={3}/><NavLink className="archive-link" to="/work">View all projects <ArrowRight size={16}/></NavLink></section>
+      <section className="section work-section wrap"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> PROJECTS</div><h2>Selected <span className="serif-italic">work.</span></h2></div><span className="section-note">PERSONAL · EDUCATIONAL · IN PROGRESS</span></div><ProjectList items={homeProjects}/><NavLink className="archive-link" to="/work">View all projects <ArrowRight size={16}/></NavLink></section>
+      <section className="learning-story"><div className="wrap"><div className="eyebrow"><span className="eyebrow-line"/> HOW I LIKE TO BUILD</div><h2>From an idea to something<br/><span className="serif-italic">you can use.</span></h2><div className="story-steps"><article><span>01 · MODEL</span><h3>Understand the problem</h3><p>Start with the rules and the people who will use the software. CPU simulation and truth tables make abstract logic visible.</p></article><article><span>02 · MAKE</span><h3>Build the interface</h3><p>Connect the interface to its logic, data, and workflows. That is the thread running through my web projects.</p></article><article><span>03 · IMPROVE</span><h3>Keep learning</h3><p>Each project gives me a chance to practise a part of computer science and apply what I learn to the next one.</p></article></div></div></section>
     </main>
   </>;
 }
@@ -125,17 +131,52 @@ function ProjectPage() {
   const { slug } = useParams();
   const project = projects.find(item => item.slug === slug);
   if (!project) return <NotFound/>;
-  return <main className="page-main project-page wrap" id="top"><NavLink className="back-work" to="/work">← All projects</NavLink><div className="page-intro"><div className="eyebrow"><span className="eyebrow-line"/> {project.kind}</div><h1>{project.title}<span className="period">.</span></h1><p>{project.desc}</p></div><div className="project-case"><div className="project-art case-art"><div className="art-grid"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-core"><Shield size={31}/></div></div><div className="case-copy"><span className="project-kind">PROJECT NOTES</span><p>{project.detail}</p><span className="project-kind">ROLE</span><p>Student developer and project contributor.</p></div></div><NavLink className="text-link next-project" to="/contact">Contact me about projects <ArrowUpRight size={16}/></NavLink></main>;
+  return <main className="page-main project-page wrap" id="top"><NavLink className="back-work" to="/work">← All projects</NavLink><div className="page-intro"><div className="eyebrow"><span className="eyebrow-line"/> {project.kind}</div><h1>{project.title}<span className="period">.</span></h1><p>{project.desc}</p></div><div className="project-case"><div className="project-art case-art">{project.image ? <img className="project-image" src={project.image} alt={project.imageAlt || `${project.title} screenshot`}/> : <><div className="art-grid"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-core"><Shield size={31}/></div></>}</div><div className="case-copy"><span className="project-kind">PROJECT NOTES</span><p>{project.detail}</p><span className="project-kind">ROLE</span><p>{project.role || 'Student developer and project contributor.'}</p>{project.technologies?.length > 0 && <><span className="project-kind">TECHNOLOGIES</span><div className="tags">{project.technologies.map(technology=><span key={technology}>{technology}</span>)}</div></>}{project.repoUrl && <a className="text-link project-external" href={project.repoUrl} target="_blank" rel="noreferrer">Source code <ArrowUpRight size={15}/></a>}{project.demoUrl && <a className="text-link project-external" href={project.demoUrl} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}</div></div><NavLink className="text-link next-project" to="/contact">Contact me about projects <ArrowUpRight size={16}/></NavLink></main>;
 }
 
 function AboutPage() {
-  return <main className="page-main wrap" id="top"><div className="about-page-grid"><div className="page-intro"><div className="eyebrow"><span className="eyebrow-line"/> ABOUT</div><h1>Learning by<br/><span className="serif-italic">building projects.</span></h1><p>I am an Integrated MCA student at Rajagiri College of Social Sciences, interested in software development, web technologies, programming, and computer systems.</p></div><div className="about-narrative"><p>My coursework and project work have covered web development, programming, databases, REST APIs, and computer architecture. I enjoy understanding how systems work and applying what I learn in practical projects.</p><p>I am currently developing my skills in React and TypeScript, full-stack development, AI and machine learning concepts, and cybersecurity. I’m at the beginning of my professional journey and describe these as learning areas, not specialisms.</p><div className="education-card"><span className="project-kind">EDUCATION</span><h2>Integrated MCA</h2><p>Rajagiri College of Social Sciences<br/>Computer Applications · In progress</p><div className="education-result"><span>CBSE CLASS XII</span><strong>85.6%</strong></div></div></div>
-      <div className="about-skills"><div className="skill-card-head"><span><Activity size={15}/> SKILLS & TOOLS</span><span>DRAG TO EXPLORE</span></div><div className="carousel-frame"><CircularCarousel items={skillItems} preset="cylinder" intro="rise" cardWidth={210} aspectRatio={0.94} gap={31} autoplay="drift" speed={8} direction="left" fadeColor="#09111b" innerShade={0.88} depthFade={0.76} cornerRadius={7} captions draggable pauseOnHover/></div><div className="skill-list">{skills.map((s,i)=><div className="skill-item" key={s}><span className="skill-index">0{i+1}</span><span>{s}</span><ChevronRight size={15}/></div>)}</div></div>
-    </div></main>;
+  return <main className="page-main wrap" id="top">
+    <div className="about-page-grid">
+      <div className="page-intro">
+        <div className="eyebrow">
+          <span className="eyebrow-line"/> ABOUT</div>
+          <h1>Learning by<br/><span className="serif-italic">building projects.</span></h1>
+          <p>I am an Integrated MCA student at Rajagiri College of Social Sciences, interested in software development, web technologies, programming, and computer systems.</p>
+        </div>
+        <div className="about-narrative">
+          <p>My coursework and project work have covered web development, programming, databases, REST APIs, and computer architecture. I enjoy understanding how systems work and applying what I learn in practical projects.</p>
+          <p>I am currently developing my skills in React and TypeScript, full-stack development, AI and machine learning concepts, and cybersecurity. I’m at the beginning of my professional journey and describe these as learning areas, not specialisms.</p>
+          <div className="education-card">
+            <span className="project-kind">EDUCATION</span>
+              <h2>Integrated MCA</h2>
+                <p>Rajagiri College of Social Sciences<br/>Computer Applications · In progress</p>
+            <div className="education-result">
+              <span><h2>CBSE CLASS XII</h2></span>
+              <strong>85.6%</strong>
+            </div>
+          </div>
+        </div>
+      <div className="about-skills">
+        <div className="skill-card-head">
+          <span><Activity size={15}/> SKILLS & TOOLS</span>
+          <span>DRAG TO EXPLORE</span>
+        </div>
+        <div className="carousel-frame"><CircularCarousel items={skillItems} preset="cylinder" intro="rise" cardWidth={210} aspectRatio={0.94} gap={31} autoplay="drift" speed={8} direction="left" fadeColor="#09111b" innerShade={0.88} depthFade={0.76} cornerRadius={7} captions draggable pauseOnHover/></div>
+        <div className="skill-list">{skills.map((s,i)=><div className="skill-item" key={s}><span className="skill-index">0{i+1}</span>
+        <span>{s}</span><ChevronRight size={15}/></div>)}
+        </div>
+      </div>
+    </div>
+  </main>;
 }
 
 function ContactPage() {
-  return <main className="contact-page wrap" id="top"><div className="contact-page-visual"><div className="contact-orb"><div className="contact-orb-inner"><Shield size={30}/></div></div><div className="contact-electric"><ElectricLogo color="#8ed8ff" glowColor="#167fe0" scale={0.42} strands={3} bend={0.28} crackle={0.8} arcs={0.5} speed={1} interactive={false}/></div></div><div className="eyebrow"><span className="eyebrow-line"/> CONTACT</div><h1>Let’s connect<span className="period">.</span></h1><p>For internship opportunities, project collaboration, or professional networking, contact me by email or LinkedIn.</p><div className="contact-buttons"><a className="button-primary" href="mailto:emmanuel.sundar.dev@gmail.com"><Mail size={16}/>emmanuel.sundar.dev@gmail.com <ArrowUpRight size={15}/></a><a className="social-button" href="https://www.linkedin.com/in/emmanuel-s-251294420" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a><a className="social-button" href="https://github.com/EmmanuelS-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a></div></main>;
+  return <main className="contact-page wrap" id="top"><div className="contact-page-visual"><div className="contact-electric"><ElectricLogo color="#8ed8ff" glowColor="#167fe0" scale={0.48} strands={3} bend={0.28} crackle={0.8} arcs={0.5} speed={1} interactive={false}/></div></div><div className="eyebrow"><span className="eyebrow-line"/> CONTACT</div><h1>Let’s connect<span className="period">.</span></h1><p>For internship opportunities, project collaboration, or professional networking, contact me by email or LinkedIn.</p><div className="contact-buttons"><a className="button-primary" href="mailto:emmanuel.sundar.dev@gmail.com"><Mail size={16}/>emmanuel.sundar.dev@gmail.com <ArrowUpRight size={15}/></a><a className="social-button" href="https://www.linkedin.com/in/emmanuel-s-251294420" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a><a className="social-button" href="https://github.com/EmmanuelS-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a></div></main>;
+}
+
+const certificates = [];
+function CertificatesPage() {
+  return <main className="page-main wrap certificates-page" id="top"><div className="page-intro"><div className="eyebrow"><span className="eyebrow-line"/> CERTIFICATES & RECOGNITION</div><h1>Proof of the<br/><span className="serif-italic">work and learning.</span></h1><p>A place for certificates, medals, and verified recognition.</p></div>{certificates.length ? <div className="certificate-grid">{certificates.map(item=><article className="certificate-card" key={item.title}>{item.image&&<img src={item.image} alt={item.imageAlt||item.title} loading="lazy"/>}<span className="project-kind">{item.issuer}</span><h2>{item.title}</h2>{item.date&&<p>{item.date}</p>}{item.link&&<a className="text-link" href={item.link} target="_blank" rel="noreferrer">View credential <ArrowUpRight size={15}/></a>}</article>)}</div>:<div className="certificate-empty"><h2>No certificates added yet</h2><p>Add certificates and medals to the <code>certificates</code> list in <code>src/App.jsx</code>. Put images in <code>public/certificates/</code> and reference them as <code>/certificates/filename.webp</code>.</p></div>}</main>;
 }
 
 function NotFound() { return <main className="page-main wrap not-found"><div className="eyebrow"><span className="eyebrow-line"/> 404 · PAGE NOT FOUND</div><h1>Page not<br/>found<span className="period">.</span></h1><NavLink className="button-primary" to="/">Return home <ArrowRight size={16}/></NavLink></main>; }
@@ -187,7 +228,7 @@ function TerminalWindow({ close }) {
 
 function Portfolio() {
   const [terminalOpen, setTerminalOpen] = useState(false);
-  return <BrowserRouter><div className="site-shell"><RouteMetadata/><ScrollToTop/><Header openTerminal={()=>setTerminalOpen(true)}/><Routes><Route path="/" element={<HomePage/>}/><Route path="/work" element={<WorkPage/>}/><Route path="/work/:slug" element={<ProjectPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/>{terminalOpen&&<TerminalWindow close={()=>setTerminalOpen(false)}/>}</div></BrowserRouter>;
+  return <BrowserRouter><div className="site-shell"><RouteMetadata/><ScrollToTop/><Header openTerminal={()=>setTerminalOpen(true)}/><Routes><Route path="/" element={<HomePage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/work" element={<WorkPage/>}/><Route path="/work/:slug" element={<ProjectPage/>}/><Route path="/certificates" element={<CertificatesPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/>{terminalOpen&&<TerminalWindow close={()=>setTerminalOpen(false)}/>}</div></BrowserRouter>;
 }
 
 export default Portfolio;
