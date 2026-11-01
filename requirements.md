@@ -7,6 +7,7 @@
 - Navigation, project detail pages, an interactive command terminal, email and social links, and responsive mobile menu.
 - Pages for projects, education and background, skills, and contact.
 - Support reduced-motion preferences and provide accessible labels for icon-only controls.
+- Provide canonical page metadata, Open Graph previews, robots.txt, an XML sitemap, and Netlify SPA route handling.
 
 ## Technology
 - React 18 and Vite for the application and development server.
@@ -27,6 +28,7 @@
 - Node.js 18 or newer and npm.
 - Run `npm install`, then `npm run dev` to start the local development server.
 - Run `npm run build` to create a production build.
+- On Netlify, set `SITE_URL` to the canonical custom domain when one is configured; otherwise the build uses Netlify's production `URL`.
 
 ## Content accuracy
 - Preserve student-level wording and distinguish skills being learned from established expertise.

@@ -33,6 +33,42 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteMetadata() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const project = pathname.startsWith('/work/')
+      ? projects.find(item => `/work/${item.slug}` === pathname)
+      : null;
+    const page = project
+      ? { title: `${project.title} | Emmanuel Sundar Raj`, description: project.desc }
+      : ({
+          '/': { title: 'Emmanuel Sundar Raj | Software Development Student', description: 'Integrated MCA student at Rajagiri College of Social Sciences, interested in software development, web technologies, programming, and computer systems.' },
+          '/work': { title: 'Projects | Emmanuel Sundar Raj', description: 'Student and personal projects by Emmanuel Sundar Raj in web development, programming, propositional logic, and computer architecture.' },
+          '/about': { title: 'About | Emmanuel Sundar Raj', description: 'About Emmanuel Sundar Raj, an Integrated MCA student at Rajagiri College of Social Sciences.' },
+          '/contact': { title: 'Contact | Emmanuel Sundar Raj', description: 'Contact Emmanuel Sundar Raj about internship opportunities, project collaboration, and professional networking.' },
+        })[pathname] || { title: 'Page not found | Emmanuel Sundar Raj', description: 'The requested page could not be found.' };
+    document.title = page.title;
+    const setMeta = (selector, attribute, value) => {
+      let element = document.head.querySelector(selector);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(selector.includes('property=') ? 'property' : 'name', selector.includes('property=') ? selector.match(/property="([^"]+)/)[1] : selector.match(/name="([^"]+)/)[1]);
+        document.head.appendChild(element);
+      }
+      element.setAttribute(attribute, value);
+    };
+    const canonical = `${window.location.origin}${pathname}`;
+    setMeta('meta[name="description"]', 'content', page.description);
+    setMeta('meta[property="og:title"]', 'content', page.title);
+    setMeta('meta[property="og:description"]', 'content', page.description);
+    setMeta('meta[property="og:url"]', 'content', canonical);
+    let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) { canonicalLink = document.createElement('link'); canonicalLink.rel = 'canonical'; document.head.appendChild(canonicalLink); }
+    canonicalLink.href = canonical;
+  }, [pathname]);
+  return null;
+}
+
 function Header({ openTerminal }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -151,7 +187,7 @@ function TerminalWindow({ close }) {
 
 function Portfolio() {
   const [terminalOpen, setTerminalOpen] = useState(false);
-  return <BrowserRouter><div className="site-shell"><ScrollToTop/><Header openTerminal={()=>setTerminalOpen(true)}/><Routes><Route path="/" element={<HomePage/>}/><Route path="/work" element={<WorkPage/>}/><Route path="/work/:slug" element={<ProjectPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/>{terminalOpen&&<TerminalWindow close={()=>setTerminalOpen(false)}/>}</div></BrowserRouter>;
+  return <BrowserRouter><div className="site-shell"><RouteMetadata/><ScrollToTop/><Header openTerminal={()=>setTerminalOpen(true)}/><Routes><Route path="/" element={<HomePage/>}/><Route path="/work" element={<WorkPage/>}/><Route path="/work/:slug" element={<ProjectPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/>{terminalOpen&&<TerminalWindow close={()=>setTerminalOpen(false)}/>}</div></BrowserRouter>;
 }
 
 export default Portfolio;
